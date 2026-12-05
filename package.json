@@ -1,7 +1,8 @@
 {
-  "name": "chunk-prototype",
-  "version": "2.0.0",
+  "name": "token-visual-sandbox",
+  "version": "3.0.0",
   "private": true,
-  "description": "Standalone visual sandbox prototype",
+  "description": "Standalone neon-blue visual sandbox with simulated demo markers",
+  "engines": { "node": ">=18" },
   "scripts": { "start": "node server.js" }
 }
