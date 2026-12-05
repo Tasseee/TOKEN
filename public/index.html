@@ -1,117 +1,57 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d16">
-  <meta name="description" content="CHUNK – eigenständige Visual-Sandbox mit simulierten Markern und einstellbaren Demo-Reglern.">
-  <title>CHUNK / Visual Sandbox</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<meta name="description" content="TOKEN – eigenständige Visual-Sandbox mit simulierten Demo-Markern.">
+<title>TOKEN / Neon Blue Sandbox</title><link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="side" aria-label="Hauptnavigation">
-      <div class="brand">
-        <span class="mark" aria-hidden="true">C</span>
-        <div><b>CHUNK</b><small>VISUAL SANDBOX</small></div>
-      </div>
-      <div class="navlabel">WORKSPACE</div>
-      <button class="nav active" type="button">◈ <span>Overview</span></button>
-      <button class="nav" id="navMap" type="button">⌗ <span>Radar demo</span></button>
-      <button class="nav" id="navSettings" type="button">⚙ <span>Settings</span></button>
-      <div class="sidebottom"><span class="pulse"></span> LOCAL DEMO <small>v2.2</small></div>
-    </aside>
-
-    <main>
-      <header>
-        <div>
-          <div class="eyebrow">SANDBOX / OVERVIEW</div>
-          <h1>Control center</h1>
-          <p>Animierte Visual-Demo mit frei einstellbaren Beispiel-Markern.</p>
-        </div>
-        <div class="status"><i></i> DEMO ONLINE</div>
-      </header>
-
-      <section class="stats" aria-label="Demo-Übersicht">
-        <article><small>VISIBLE OBJECTS</small><strong id="count" aria-live="polite">09</strong><em>Marker innerhalb der Demo-Reichweite</em></article>
-        <article><small>ACTIVE LAYERS</small><strong id="layers" aria-live="polite">03</strong><em>Ein- und ausschaltbare Ebenen</em></article>
-        <article><small>DEMO RANGE</small><strong id="rangeStat">250 m</strong><em>Reichweite der simulierten Marker</em></article>
-      </section>
-
-      <section class="workspace">
-        <div class="panel map-panel" id="mapPanel">
-          <div class="panelhead">
-            <div><small>LIVE PREVIEW</small><h2>Radar sandbox</h2></div>
-            <span class="tag"><i class="live-dot"></i> SIMULATION</span>
-          </div>
-          <div class="radar" id="radar" role="img" aria-label="Radar mit simulierten Truhen, Punkten und Signalen">
-            <div class="sweep"></div>
-            <div class="cross x"></div><div class="cross y"></div>
-            <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-            <div class="range-ring" id="rangeRing"></div>
-            <div class="center">YOU</div>
-            <div class="markers" id="markers"></div>
-            <div class="radar-caption">DEMO RADAR · <span id="rangeCaption">250 M</span></div>
-          </div>
-          <div class="legend">
-            <span><i class="dot cyan"></i> Chest demo</span>
-            <span><i class="dot violet"></i> Point</span>
-            <span><i class="dot orange"></i> Signal</span>
-          </div>
-        </div>
-
-        <div class="panel controls" id="settingsPanel">
-          <div class="panelhead">
-            <div><small>QUICK CONTROLS</small><h2>Visual settings</h2></div>
-          </div>
-
-          <label class="toggle">
-            <span><b>Chest boxes</b><small>Animierte Rahmen & Labels</small></span>
-            <input type="checkbox" checked data-layer="cache"><i aria-hidden="true"></i>
-          </label>
-          <label class="toggle">
-            <span><b>Points of interest</b><small>Zusätzliche Beispielpunkte</small></span>
-            <input type="checkbox" checked data-layer="point"><i aria-hidden="true"></i>
-          </label>
-          <label class="toggle">
-            <span><b>Signal rings</b><small>Dekorative Radar-Signale</small></span>
-            <input type="checkbox" checked data-layer="signal"><i aria-hidden="true"></i>
-          </label>
-
-          <div class="rangebox">
-            <div><b>Demo-Reichweite</b><output id="rangeValue" for="range">250 m</output></div>
-            <input id="range" type="range" min="50" max="500" step="25" value="250" aria-label="Demo-Reichweite">
-            <div class="range-hints"><span>50 m</span><span>500 m</span></div>
-          </div>
-
-          <div class="rangebox">
-            <div><b>Box-Größe</b><output id="scaleValue" for="scale">100%</output></div>
-            <input id="scale" type="range" min="70" max="150" value="100" aria-label="Größe der Demo-Boxen">
-          </div>
-
-          <label class="toggle compact">
-            <span><b>Radar-Animation</b><small>Bewegung ein- oder ausschalten</small></span>
-            <input type="checkbox" checked id="motionToggle"><i aria-hidden="true"></i>
-          </label>
-
-          <button class="primary" id="refresh" type="button">↻ Neue Demo-Marker</button>
-          <button class="secondary" id="reset" type="button">Reset settings</button>
-        </div>
-      </section>
-
-      <section class="panel feed" aria-label="Aktivitätsprotokoll">
-        <div class="panelhead">
-          <div><small>ACTIVITY</small><h2>Demo event log</h2></div>
-          <button class="clear" id="clear" type="button">Clear</button>
-        </div>
-        <div id="events" aria-live="polite">
-          <p><b>READY</b><span>Sandbox initialized with sample markers.</span><time>now</time></p>
-        </div>
-      </section>
-
-      <footer>CHUNK PROTOTYPE <span>Independent demo · Simulated data only · No game integration</span></footer>
-    </main>
-  </div>
-  <script src="/app.js"></script>
-</body>
-</html>
+<div class="app">
+<aside class="sidebar">
+<a class="brand" href="#top"><span class="brand-icon">T</span><span><b>TOKEN</b><small>VISUAL SANDBOX</small></span></a>
+<div class="nav-caption">WORKSPACE</div>
+<button class="nav active" data-target="overview">◈ <span>Overview</span></button>
+<button class="nav" data-target="radarPanel">⌖ <span>Radar demo</span></button>
+<button class="nav" data-target="settingsPanel">⚙ <span>Settings</span></button>
+<button class="nav" data-target="statsPanel">▥ <span>Statistics</span></button>
+<div class="sidebar-bottom"><i></i> LOCAL SIMULATION <small>v3.0</small></div>
+</aside>
+<main id="top">
+<header id="overview">
+<div><div class="eyebrow">TOKEN / CONTROL CENTER</div><h1>Visual command center<span class="blue-dot">.</span></h1><p>Neon-blaues Dashboard mit animiertem Radar und frei einstellbaren Demo-Markern.</p></div>
+<div class="status"><i></i> SIMULATION ACTIVE</div>
+</header>
+<section class="stats-grid">
+<article class="stat-card"><small>VISIBLE MARKERS</small><strong id="count">00</strong><span>Im eingestellten Demo-Radius</span></article>
+<article class="stat-card"><small>ACTIVE LAYERS</small><strong id="layers">03</strong><span>Darstellungsebenen aktiv</span></article>
+<article class="stat-card"><small>DEMO RANGE</small><strong id="rangeStat">250 m</strong><span>Simulierter Erfassungsradius</span></article>
+<article class="stat-card"><small>CHEST DEMOS</small><strong id="chestCount">00</strong><span>Rein illustrative Marker</span></article>
+</section>
+<section class="main-grid">
+<div class="panel radar-panel" id="radarPanel">
+<div class="panel-head"><div><small>LIVE PREVIEW</small><h2>Radar sandbox</h2></div><span class="pill"><i></i> FAKE DATA</span></div>
+<div class="radar" id="radar" aria-label="Radar mit simulierten Demo-Markern">
+<div class="radar-grid"></div><div class="sweep"></div><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="ring ring-c"></div><div class="range-ring" id="rangeRing"></div><div class="axis axis-x"></div><div class="axis axis-y"></div><div class="you">YOU</div><div id="markers" class="markers"></div><div class="radar-coords">DEMO FIELD / <span id="rangeCaption">250 M</span></div>
+</div>
+<div class="legend"><span><i class="cyan"></i> Chest demo</span><span><i class="purple"></i> Point</span><span><i class="amber"></i> Signal</span></div>
+<div class="radar-actions"><button class="btn primary" id="refresh">↻ Generate new demo</button><button class="btn ghost" id="pauseBtn">Ⅱ Pause animation</button></div>
+</div>
+<div class="panel settings-panel" id="settingsPanel">
+<div class="panel-head"><div><small>QUICK CONTROLS</small><h2>Visual settings</h2></div><span class="gear">⚙</span></div>
+<label class="switch-row"><span><b>Chest boxes</b><small>Neon-Rahmen und Labels</small></span><input type="checkbox" checked data-layer="cache"><i></i></label>
+<label class="switch-row"><span><b>Points of interest</b><small>Zusätzliche Demo-Punkte</small></span><input type="checkbox" checked data-layer="point"><i></i></label>
+<label class="switch-row"><span><b>Signal rings</b><small>Dekorative Radar-Signale</small></span><input type="checkbox" checked data-layer="signal"><i></i></label>
+<div class="control"><div><b>Demo-Reichweite</b><output id="rangeValue">250 m</output></div><input id="range" type="range" min="50" max="500" step="25" value="250"><div class="minmax"><span>50 m</span><span>500 m</span></div></div>
+<div class="control"><div><b>Box-Größe</b><output id="scaleValue">100%</output></div><input id="scale" type="range" min="70" max="150" value="100"></div>
+<div class="control"><div><b>Box-Transparenz</b><output id="opacityValue">18%</output></div><input id="opacity" type="range" min="5" max="60" value="18"></div>
+<label class="switch-row last"><span><b>Radar-Animation</b><small>Scan und Markerbewegung</small></span><input type="checkbox" checked id="motionToggle"><i></i></label>
+<div class="button-row"><button class="btn primary" id="applyReset">Reset settings</button><button class="btn ghost" id="clearLog">Clear log</button></div>
+</div>
+</section>
+<section class="bottom-grid">
+<div class="panel" id="statsPanel"><div class="panel-head"><div><small>SIMULATION ANALYTICS</small><h2>Marker overview</h2></div><span class="mini-tag">LIVE COUNTS</span></div><div class="bars" id="bars"><div class="bar-item"><div class="bar-track"><i id="barChest"></i></div><span>Chest demos</span><b id="barChestCount">0</b></div><div class="bar-item"><div class="bar-track"><i id="barPoint"></i></div><span>Points</span><b id="barPointCount">0</b></div><div class="bar-item"><div class="bar-track"><i id="barSignal"></i></div><span>Signals</span><b id="barSignalCount">0</b></div></div><p class="note">Die Balken zeigen ausschließlich die aktuell sichtbaren Beispieldaten.</p></div>
+<div class="panel activity"><div class="panel-head"><div><small>SYSTEM FEED</small><h2>Activity log</h2></div><span class="live-label">● LIVE</span></div><div id="events" aria-live="polite"><p><b>READY</b><span>Sandbox initialized.</span><time>now</time></p></div></div>
+</section>
+<footer><span>TOKEN PROTOTYPE</span><span>Independent visual sandbox · Simulated data only · No game integration</span></footer>
+</main></div><script src="/app.js"></script>
+</body></html>
