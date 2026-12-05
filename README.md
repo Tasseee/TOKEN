@@ -1,24 +1,32 @@
-# CHUNK — Visual Sandbox
+# TOKEN — Fortnite-Begleitdashboard
 
-A standalone Node.js dashboard with animated radar visuals and simulated markers.
+Ein eigenständiges lokales Node.js-Dashboard mit manuellen Planungs- und Tagebuchfunktionen.
 
-## Run locally
+## Lokal starten
 
-```bash
-npm start
-```
+1. Node.js 18 oder neuer installieren.
+2. Dieses Repository herunterladen und entpacken.
+3. Im Projektordner ein Terminal öffnen.
+4. `npm start` ausführen.
+5. Im Browser http://localhost:3000 öffnen.
 
-Open http://localhost:3000 in your browser.
+## Funktionen
 
-## Features
+- Manueller Drop-Planer für eigene POIs, Strategien und Notizen
+- Match-Tagebuch mit selbst eingetragenem Ergebnis und Eliminierungen
+- Lokale Statistiken: Matches, Siege, Eliminierungen und Siegquote
+- Export der eigenen Einträge als JSON-Datei
+- Animierte Radar-Sandbox mit rein simulierten Beispielmarkern
+- Anpassbare Demo-Reichweite, Marker-Ebenen, Box-Größe und Transparenz
+- Responsive Neon-Blue-Oberfläche
 
-- Animated radar sweep and glowing demo chest boxes
-- Adjustable demo radius (50–500 m)
-- Adjustable box size
-- Toggleable marker layers and animation
-- Generate new sample markers, reset settings, and view a small event log
-- Responsive layout for smaller screens
+## Daten & Grenzen
 
-## Important
+Drop-Pläne und Match-Einträge werden mit `localStorage` lokal in deinem Browser gespeichert. Der JSON-Export erstellt eine Sicherung deiner Einträge.
 
-This is an independent visual demo. All marker positions and distances are randomly simulated. It does not connect to Fortnite or any other game, read game memory, or detect real chests or players.
+Das Radar verwendet zufällig generierte Demo-Marker. TOKEN verbindet sich **nicht** mit Fortnite, liest weder Spielspeicher noch Netzwerkpakete und erkennt keine echten Truhen, Spieler oder verborgenen Spielinformationen. Das Tool ist ein separates Begleitdashboard, kein In-Game-Overlay oder Cheat.
+
+## Voraussetzungen
+
+- Node.js 18+
+- Keine externen npm-Abhängigkeiten
