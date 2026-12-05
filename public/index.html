@@ -14,11 +14,12 @@
 <button class="nav" data-target="radarPanel">⌖ <span>Radar demo</span></button>
 <button class="nav" data-target="settingsPanel">⚙ <span>Settings</span></button>
 <button class="nav" data-target="statsPanel">▥ <span>Statistics</span></button>
+<button class="nav" data-target="companionPanel">⌁ <span>Match planner</span></button>
 <div class="sidebar-bottom"><i></i> LOCAL SIMULATION <small>v3.0</small></div>
 </aside>
 <main id="top">
 <header id="overview">
-<div><div class="eyebrow">TOKEN / CONTROL CENTER</div><h1>Visual command center<span class="blue-dot">.</span></h1><p>Neon-blaues Dashboard mit animiertem Radar und frei einstellbaren Demo-Markern.</p></div>
+<div><div class="eyebrow">TOKEN / CONTROL CENTER</div><h1>Visual command center<span class="blue-dot">.</span></h1><p>Fortnite-Begleitdashboard mit manuellem Drop-Planer, Match-Tagebuch und Radar-Demo.</p></div>
 <div class="status"><i></i> SIMULATION ACTIVE</div>
 </header>
 <section class="stats-grid">
@@ -52,6 +53,39 @@
 <div class="panel" id="statsPanel"><div class="panel-head"><div><small>SIMULATION ANALYTICS</small><h2>Marker overview</h2></div><span class="mini-tag">LIVE COUNTS</span></div><div class="bars" id="bars"><div class="bar-item"><div class="bar-track"><i id="barChest"></i></div><span>Chest demos</span><b id="barChestCount">0</b></div><div class="bar-item"><div class="bar-track"><i id="barPoint"></i></div><span>Points</span><b id="barPointCount">0</b></div><div class="bar-item"><div class="bar-track"><i id="barSignal"></i></div><span>Signals</span><b id="barSignalCount">0</b></div></div><p class="note">Die Balken zeigen ausschließlich die aktuell sichtbaren Beispieldaten.</p></div>
 <div class="panel activity"><div class="panel-head"><div><small>SYSTEM FEED</small><h2>Activity log</h2></div><span class="live-label">● LIVE</span></div><div id="events" aria-live="polite"><p><b>READY</b><span>Sandbox initialized.</span><time>now</time></p></div></div>
 </section>
-<footer><span>TOKEN PROTOTYPE</span><span>Independent visual sandbox · Simulated data only · No game integration</span></footer>
-</main></div><script src="/app.js"></script>
+<section class="panel companion-panel" id="companionPanel">
+<div class="panel-head"><div><small>FORTNITE COMPANION</small><h2>Match planner & journal</h2></div><span class="mini-tag">LOCAL ONLY</span></div>
+<div class="companion-grid">
+<form class="companion-card" id="dropForm">
+<div class="companion-title"><b>Drop plan</b><small>Manuell planen · kein Live-Tracking</small></div>
+<label>POI / Landeort<input id="poiInput" maxlength="48" placeholder="z. B. eigener Lieblingslandeplatz" required></label>
+<label>Strategie<select id="dropStyle"><option>Safe landen</option><option>Schnell looten</option><option>Mit dem Team landen</option><option>Challenges erledigen</option><option>Rotation üben</option></select></label>
+<label>Notiz<textarea id="dropNote" maxlength="240" rows="3" placeholder="Route, Ziel oder Erinnerung ..."></textarea></label>
+<button class="btn primary" type="submit">＋ Plan speichern</button>
+<div class="form-feedback" id="planFeedback" aria-live="polite"></div>
+</form>
+<form class="companion-card" id="matchForm">
+<div class="companion-title"><b>Match journal</b><small>Ergebnisse selbst eintragen</small></div>
+<label>Ergebnis<select id="matchResult"><option value="Gespielt">Gespielt</option><option value="Top 10">Top 10</option><option value="Sieg">Sieg</option></select></label>
+<label>Eliminierungen<input id="elimsInput" type="number" min="0" max="50" value="0" inputmode="numeric"></label>
+<label>Match-Notiz<textarea id="matchNote" maxlength="240" rows="3" placeholder="Was lief gut? Was möchtest du üben?"></textarea></label>
+<button class="btn primary" type="submit">＋ Match speichern</button>
+<div class="form-feedback" id="matchFeedback" aria-live="polite"></div>
+</form>
+</div>
+<div class="journal-stats">
+<div><small>MATCHES</small><strong id="journalMatches">0</strong></div>
+<div><small>SIEGE</small><strong id="journalWins">0</strong></div>
+<div><small>ELIMINIERUNGEN</small><strong id="journalElims">0</strong></div>
+<div><small>SIEGQUOTE</small><strong id="journalRate">0%</strong></div>
+</div>
+<div class="journal-columns">
+<div class="journal-list"><div class="journal-heading"><b>Gespeicherte Drop-Pläne</b><small id="planCount">0 Einträge</small></div><div id="savedPlans" class="saved-items"><p class="empty-state">Noch keine Pläne gespeichert.</p></div></div>
+<div class="journal-list"><div class="journal-heading"><b>Letzte Matches</b><small id="matchCount">0 Einträge</small></div><div id="savedMatches" class="saved-items"><p class="empty-state">Noch keine Matches gespeichert.</p></div></div>
+</div>
+<div class="journal-actions"><button class="btn ghost" id="exportJournal" type="button">↓ Daten exportieren</button><button class="btn ghost" id="clearJournal" type="button">Tagebuch löschen</button></div>
+<p class="local-notice">Einträge werden lokal in diesem Browser gespeichert. Es gibt keine Verbindung zu Fortnite und keine automatische Erkennung von Loot, Spielern oder Kartenpositionen.</p>
+</section>
+<footer><span>TOKEN COMPANION</span><span>Local notes & planner · Demo radar uses simulated data · No game integration</span></footer>
+</main></div><script src="/app.js"></script><script src="/companion.js"></script>
 </body></html>
